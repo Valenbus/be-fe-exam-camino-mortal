@@ -1,0 +1,105 @@
+<!-- Contenedor de la partida -->
+<header class="topbar">
+  <h1 class="topbar-title">Camino Mortal</h1>
+  <div class="topbar-right">
+    @if (username()) { <span class="hello">Hola, {{ username() }}</span> }
+    <button type="button" class="btn-ghost" (click)="logout()">Salir</button>
+  </div>
+</header>
+
+@if (error()) {
+  <p class="banner-error">{{ error() }}</p>
+}
+
+@if (!state()) {
+  <!-- Pantalla inicial: elegir clan -->
+  <section class="start-screen">
+    <h2>Elegi tu clan y enfrenta el camino mortal</h2>
+    <p class="hint">Jugaras contra tres clanes controlados por la maquina.</p>
+    <div class="clan-grid">
+      @for (option of clanOptions; track option.value) {
+        <button
+          type="button"
+          class="clan-card"
+          [disabled]="submitting()"
+          (click)="startGame(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </section>
+} @else {
+  <!-- Partida en curso -->
+  <div class="game-layout">
+    <main class="game-main">
+      <div class="turn-indicator">
+        <span>Ronda {{ state()!.round }}</span>
+        @if (finished()) {
+          <span class="status">Partida terminada</span>
+        } @else if (awaitingHuman()) {
+          <span class="status your-turn">Tu turno</span>
+        } @else {
+          <span class="status">Juega {{ currentClanName() }}...</span>
+        }
+      </div>
+
+      <app-board-canvas
+        [board]="state()!.board"
+        [clans]="state()!.clans"
+        [events]="state()!.recentEvents"
+        (animatingChange)="animating.set($event)"
+      />
+
+      @if (finished() && !animating()) {
+        <section class="game-over">
+          <h2>🏆 {{ winningClan()?.displayName }} se consagra campeon!</h2>
+          <button type="button" class="btn-primary" (click)="newGame()">Jugar de nuevo</button>
+        </section>
+      } @else if (!finished()) {
+        <div class="dice-picker">
+          <label class="dice-field">
+            <span class="dice-label">Dado de camino</span>
+            <select
+              [disabled]="pickerDisabled()"
+              [value]="selectedPathDie()"
+              (change)="onPathDieChange($any($event.target).value)"
+            >
+              @for (option of pathDieOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </label>
+          <label class="dice-field">
+            <span class="dice-label">Dado de pelea (si atacás)</span>
+            <select
+              [disabled]="pickerDisabled()"
+              [value]="selectedBattleDie()"
+              (change)="onBattleDieChange($any($event.target).value)"
+            >
+              @for (option of battleDieOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </label>
+        </div>
+        <app-fighter-picker
+          [clan]="humanClan()"
+          [disabled]="pickerDisabled()"
+          (pick)="onPick($event)"
+        />
+        @if (!awaitingHuman() || animating()) {
+          <p class="resolving">Resolviendo turnos de la maquina...</p>
+        }
+      }
+    </main>
+
+    <aside class="game-side">
+      <app-lives-panel [clans]="state()!.clans" [currentClan]="state()!.currentClan" />
+      <app-event-log [events]="events()" />
+    </aside>
+  </div>
+
+  <!-- Modal narrador: cuenta evento por evento lo que pasa en cada ronda. -->
+  <app-event-modal [events]="state()!.recentEvents" [board]="state()!.board" />
+}

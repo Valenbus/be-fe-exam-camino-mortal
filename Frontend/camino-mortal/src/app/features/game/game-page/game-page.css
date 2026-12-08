@@ -1,0 +1,167 @@
+:host {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+}
+
+.topbar-title {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hello {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.banner-error {
+  background: #7b1f1f;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* Pantalla inicial */
+.start-screen {
+  text-align: center;
+  padding: 24px;
+}
+
+.hint {
+  opacity: 0.75;
+  margin-bottom: 20px;
+}
+
+.clan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.clan-card {
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #2a2a3a;
+  color: #f4f4f4;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.clan-card:hover:not(:disabled) {
+  border-color: #ffca28;
+}
+
+.clan-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Partida */
+.game-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.turn-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.status {
+  font-weight: bold;
+}
+
+.your-turn {
+  color: #ffca28;
+}
+
+.game-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-main app-fighter-picker {
+  display: block;
+  margin-top: 16px;
+}
+
+/* Selector de dados (camino y pelea) */
+.dice-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.dice-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 220px;
+}
+
+.dice-label {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.dice-field select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #2a2a3a;
+  color: #f4f4f4;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.dice-field select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.resolving {
+  margin-top: 12px;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.game-over {
+  margin-top: 16px;
+  text-align: center;
+  padding: 18px;
+  background: rgba(255, 202, 40, 0.12);
+  border-radius: 8px;
+}
+
+@media (max-width: 800px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+}

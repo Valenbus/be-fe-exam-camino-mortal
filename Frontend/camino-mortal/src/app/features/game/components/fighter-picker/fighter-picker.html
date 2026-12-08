@@ -1,0 +1,22 @@
+<!-- Selector del luchador a mover en el turno del jugador -->
+@if (clan(); as humanClan) {
+  <div class="picker">
+    <h3 class="picker-title">Elegi un luchador para mover</h3>
+    <div class="picker-buttons">
+      @for (fighter of humanClan.fighters; track fighter.id) {
+        <button
+          type="button"
+          class="fighter-btn"
+          [disabled]="isDisabled(fighter)"
+          [title]="fighter.status === 'TRAPPED_IN_SWAMP' ? 'Atrapado en el pantano' : 'Casilla ' + fighter.position"
+          (click)="choose(fighter)"
+        >
+          <span class="fighter-name">{{ fighter.name }}</span>
+          <span class="fighter-pos">
+            @if (fighter.status === 'TRAPPED_IN_SWAMP') { Atrapado } @else { Casilla {{ fighter.position }} }
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+}

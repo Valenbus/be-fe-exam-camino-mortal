@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.picker-title {
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.picker-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.fighter-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ffca28;
+  color: #1a1a1a;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.05s ease;
+}
+
+.fighter-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.fighter-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fighter-pos {
+  font-size: 0.7rem;
+  font-weight: normal;
+}

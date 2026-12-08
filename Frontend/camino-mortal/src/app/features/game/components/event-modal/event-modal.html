@@ -1,0 +1,49 @@
+<!-- Modal narrador: muestra un evento de la ronda por vez -->
+@if (visible() && current(); as ev) {
+  <div class="modal-backdrop" (click)="close()">
+    <!-- stopPropagation: clic dentro de la tarjeta no cierra el modal -->
+    <div
+      class="modal-card"
+      [class.important]="isImportant(ev.type)"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="modal-head">
+        <span class="progress">Evento {{ index() + 1 }} / {{ total() }}</span>
+        <button type="button" class="close-x" (click)="close()" aria-label="Cerrar">&times;</button>
+      </header>
+
+      @if (isImportant(ev.type)) {
+        <span class="key-moment">Momento clave</span>
+      }
+
+      <div class="modal-body">
+        <div class="event-icon">{{ icon(ev.type) }}</div>
+        <h2 class="event-title">{{ title(ev.type) }}</h2>
+        <p class="event-message">{{ ev.message }}</p>
+
+        <ul class="event-details">
+          @if (ev.diceValue !== null) {
+            <li><span class="label">Dado</span><span class="value die">{{ ev.diceValue }}</span></li>
+          }
+          @if (terrain(ev.toTile); as tierra) {
+            <li><span class="label">Tierra</span><span class="value">{{ tierra }}</span></li>
+          }
+          @if (ev.fromTile !== null && ev.toTile !== null) {
+            <li><span class="label">Casilla</span><span class="value">{{ ev.fromTile }} &rarr; {{ ev.toTile }}</span></li>
+          }
+          <li><span class="label">Ronda</span><span class="value">{{ ev.round }}</span></li>
+        </ul>
+      </div>
+
+      <footer class="modal-foot">
+        <button type="button" class="btn-ghost" (click)="prev()" [disabled]="isFirst()">Anterior</button>
+        <button type="button" class="btn-ghost" (click)="togglePause()">
+          {{ paused() ? 'Reanudar' : 'Pausar' }}
+        </button>
+        <button type="button" class="btn-primary next" (click)="next()">
+          {{ isLast() ? 'Cerrar y continuar' : 'Siguiente' }}
+        </button>
+      </footer>
+    </div>
+  </div>
+}

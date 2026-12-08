@@ -1,0 +1,118 @@
+/* ============================================================
+   Estilos globales y tema del juego "Camino Mortal".
+   Paleta oscura con acentos tipo Minecraft / Mortal Kombat.
+   ============================================================ */
+
+:root {
+  --cm-bg: #15151f;
+  --cm-panel: #20202e;
+  --cm-text: #f4f4f4;
+  --cm-accent: #ffca28;
+  --cm-error: #ef5350;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--cm-bg);
+  color: var(--cm-text);
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+a {
+  color: var(--cm-accent);
+}
+
+/* ---- Botones reutilizables ---- */
+.btn-primary {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: var(--cm-accent);
+  color: #1a1a1a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cm-text);
+  cursor: pointer;
+}
+
+/* ---- Tarjetas de autenticacion (login / registro) ---- */
+.auth-card {
+  max-width: 380px;
+  margin: 8vh auto;
+  padding: 28px;
+  background: var(--cm-panel);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.auth-title {
+  text-align: center;
+  margin: 0;
+  color: var(--cm-accent);
+  letter-spacing: 1px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  font-weight: normal;
+  margin: 4px 0 20px;
+  opacity: 0.8;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+}
+
+.field input {
+  padding: 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #15151f;
+  color: var(--cm-text);
+}
+
+.field input:focus {
+  outline: 1px solid var(--cm-accent);
+}
+
+.error {
+  color: var(--cm-error);
+  font-size: 0.75rem;
+}
+
+.server-error {
+  color: var(--cm-error);
+  font-size: 0.85rem;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.85rem;
+}

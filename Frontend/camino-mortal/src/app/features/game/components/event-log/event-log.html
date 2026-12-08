@@ -1,0 +1,16 @@
+<!-- Registro narrado de la ronda -->
+<div class="event-log">
+  <h3 class="log-title">Cronica de la batalla</h3>
+  @if (events().length === 0) {
+    <p class="empty">Todavia no paso nada.</p>
+  } @else {
+    <ul class="log-list">
+      @for (event of events(); track $index) {
+        <li class="log-item">
+          <span class="log-icon">{{ icon(event.type) }}</span>
+          <span class="log-text">{{ event.message }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

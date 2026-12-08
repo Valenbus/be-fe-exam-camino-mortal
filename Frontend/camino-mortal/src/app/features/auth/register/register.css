@@ -1,0 +1,5 @@
+/* Los estilos de las tarjetas de autenticacion (.auth-card, .field, etc.)
+   son globales y se definen en src/styles.css para compartirlos con el login. */
+:host {
+  display: block;
+}

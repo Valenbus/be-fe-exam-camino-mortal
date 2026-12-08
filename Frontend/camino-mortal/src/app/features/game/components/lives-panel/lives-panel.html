@@ -1,0 +1,26 @@
+<!-- Panel de vidas por clan -->
+<div class="lives-panel">
+  @for (clan of clans(); track clan.type) {
+    <div
+      class="clan-row"
+      [class.human]="clan.human"
+      [class.current]="clan.type === currentClan()"
+      [class.eliminated]="clan.eliminated"
+    >
+      <span [class]="tokenClass(clan.type)"></span>
+      <span class="clan-name">
+        {{ clan.displayName }}
+        @if (clan.human) { <em>(vos)</em> }
+      </span>
+      <span class="clan-lives">
+        @if (clan.eliminated) {
+          <span class="dead">Eliminado</span>
+        } @else {
+          @for (heart of hearts(clan.lives); track $index) {
+            <span class="heart">&#10084;</span>
+          }
+        }
+      </span>
+    </div>
+  }
+</div>

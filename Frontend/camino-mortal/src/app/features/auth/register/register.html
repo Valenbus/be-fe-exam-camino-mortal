@@ -1,0 +1,49 @@
+<!-- Pagina de registro: formulario reactivo -->
+<section class="auth-card">
+  <h1 class="auth-title">Camino Mortal</h1>
+  <h2 class="auth-subtitle">Crear cuenta</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span>Nombre de usuario</span>
+      <input type="text" formControlName="username" autocomplete="username" />
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <small class="error">
+          @if (form.controls.username.errors?.['required']) { El nombre es obligatorio. }
+          @else if (form.controls.username.errors?.['minlength']) { Minimo 3 caracteres. }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Contraseña</span>
+      <input type="password" formControlName="password" autocomplete="new-password" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="error">
+          @if (form.controls.password.errors?.['required']) { La contraseña es obligatoria. }
+          @else if (form.controls.password.errors?.['minlength']) { Minimo 6 caracteres. }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Repetir contraseña</span>
+      <input type="password" formControlName="confirmPassword" autocomplete="new-password" />
+      @if (form.controls.confirmPassword.touched && form.errors?.['passwordsMismatch']) {
+        <small class="error">Las contraseñas no coinciden.</small>
+      }
+    </label>
+
+    @if (serverError()) {
+      <p class="server-error">{{ serverError() }}</p>
+    }
+
+    <button type="submit" class="btn-primary" [disabled]="submitting()">
+      {{ submitting() ? 'Creando...' : 'Registrarse' }}
+    </button>
+  </form>
+
+  <p class="auth-switch">
+    Ya tenes cuenta? <a routerLink="/login">Inicia sesion</a>
+  </p>
+</section>

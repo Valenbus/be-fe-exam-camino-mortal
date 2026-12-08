@@ -1,0 +1,4 @@
+/* Los estilos de la tarjeta de autenticacion son globales (src/styles.css). */
+:host {
+  display: block;
+}

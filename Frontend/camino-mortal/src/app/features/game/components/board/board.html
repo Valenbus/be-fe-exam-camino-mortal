@@ -1,0 +1,18 @@
+<!-- Tablero: 31 casillas con las fichas de los luchadores -->
+<div class="board">
+  @for (tile of board(); track tile.index) {
+    <div [class]="tileClass(tile.type)" [title]="tile.displayName">
+      <span class="tile-index">{{ tile.index }}</span>
+      <span class="tile-name">{{ tile.displayName }}</span>
+      <div class="tokens">
+        @for (fighter of fightersOn(tile.index); track fighter.id) {
+          <span
+            [class]="tokenClass(fighter.clan)"
+            [class.trapped]="fighter.status === 'TRAPPED_IN_SWAMP'"
+            [title]="fighter.name + (fighter.status === 'TRAPPED_IN_SWAMP' ? ' (atrapado)' : '')"
+          >{{ fighter.number }}</span>
+        }
+      </div>
+    </div>
+  }
+</div>
